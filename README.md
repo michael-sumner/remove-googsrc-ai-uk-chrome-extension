@@ -1,5 +1,7 @@
 # Remove googsrc=ai-uk
 
+![Demo: a link opens with googsrc=ai-uk in the address bar, the extension removes it after load, the page is unchanged](docs/demo.gif)
+
 Chrome extension (Manifest V3). Links on Google results open with `?googsrc=ai-uk`. This removes that one parameter from the address bar after the page loads, so the URL you copy is clean.
 
 ## How it works
@@ -10,6 +12,8 @@ Chrome extension (Manifest V3). Links on Google results open with `?googsrc=ai-u
 - No reload, no redirect, no extra history entry, so Back works normally.
 - Other parameters, their encoding, order and the `#fragment` are untouched. `googsrc=other` and `xgoogsrc=ai-uk` stay.
 - Iframes are left alone. The extension asks for no permissions beyond the content script match.
+
+The demo GIF is built from URLs measured in real Chromium with the extension loaded: `node scripts/make-demo.mjs` (needs ffmpeg).
 
 Code: `manifest.json`, `src/strip-googsrc.js` (pure URL logic), `src/content.js`.
 
