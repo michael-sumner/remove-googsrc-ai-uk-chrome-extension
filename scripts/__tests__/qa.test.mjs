@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
@@ -70,6 +70,16 @@ test("the manifest asks for no permissions", () => {
   assert.equal(m.host_permissions, undefined)
   assert.deepEqual(m.content_scripts[0].matches, ["http://*/*", "https://*/*"])
   assert.equal(m.content_scripts[0].all_frames, false)
+})
+
+test("the manifest is store-ready: icons exist, versions agree, changelog and privacy policy present", () => {
+  const m = JSON.parse(readFileSync(join(ROOT, "manifest.json"), "utf8"))
+  const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"))
+  assert.equal(m.version, pkg.version)
+  for (const size of ["16", "32", "48", "128"]) assert.ok(existsSync(join(ROOT, m.icons[size])), `missing icon ${size}`)
+  assert.ok(m.description.length <= 132)
+  assert.match(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"), new RegExp(`## ${m.version.replaceAll(".", "\\.")}`))
+  for (const f of ["LICENSE", "PRIVACY.md"]) assert.ok(existsSync(join(ROOT, f)), `missing ${f}`)
 })
 
 // ---- the Aside runner ----

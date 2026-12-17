@@ -1,5 +1,14 @@
 # Remove googsrc=ai-uk
 
+[![CI](https://github.com/michael-sumner/remove-googsrc-ai-uk-chrome-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/michael-sumner/remove-googsrc-ai-uk-chrome-extension/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/michael-sumner/remove-googsrc-ai-uk-chrome-extension?display_name=tag&sort=semver)](https://github.com/michael-sumner/remove-googsrc-ai-uk-chrome-extension/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/michael-sumner/remove-googsrc-ai-uk-chrome-extension)](LICENSE)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)
+![Permissions: none](https://img.shields.io/badge/permissions-none-brightgreen)
+![Data collected: none](https://img.shields.io/badge/data%20collected-none-brightgreen)
+![Tests: unit, e2e, BDD](https://img.shields.io/badge/tests-unit%20%7C%20e2e%20%7C%20BDD-blue)
+![Chromium: Chrome, Edge, Brave, Aside](https://img.shields.io/badge/works%20in-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Aside-lightgrey)
+
 ![Demo: a link opens with googsrc=ai-uk in the address bar, the extension removes it after load, the page is unchanged](docs/demo.gif)
 
 Chrome extension (Manifest V3). Links on Google results open with `?googsrc=ai-uk`. This removes that one parameter from the address bar after the page loads, so the URL you copy is clean.
@@ -19,9 +28,11 @@ Code: `manifest.json`, `src/strip-googsrc.js` (pure URL logic), `src/content.js`
 
 ## Install (unpacked)
 
+Get the zip from the [latest release](https://github.com/michael-sumner/remove-googsrc-ai-uk-chrome-extension/releases/latest) and unzip it, or clone this repo.
+
 1. Open `chrome://extensions` in Chrome, Aside or any Chromium browser.
 2. Turn on **Developer mode**.
-3. **Load unpacked**, choose this folder.
+3. **Load unpacked**, choose the unzipped folder (or the repo folder).
 4. After you edit code, press the reload icon on the extension card.
 
 ## Tests
@@ -39,7 +50,7 @@ npm test             # unit + QA lint + e2e, about 15 seconds
 | `npm run test:e2e` | 14 Given/When/Then scenarios in a real Chromium with the extension loaded, against a local fixture site (`tests/fixtures/server.mjs`). Includes a control run without the extension. |
 | `npm run qa:aside` | Same cases in the Aside browser. Needs the extension loaded in Aside. |
 
-Behaviour first: write the scenario in `qa/features/`, then the test in `tests/behaviours/` using the same step text. The lint fails if they drift. Conventions are the ones used in the InCyan styleguide QA kit (`@auto` run by tests, `@agent` run by an agent with a browser, rubric in `qa/RUBRIC.md`).
+Behaviour first: write the scenario in `qa/features/`, then the test in `tests/behaviours/` using the same step text. The lint fails if they drift. Gherkin conventions: (`@auto` run by tests, `@agent` run by an agent with a browser, rubric in `qa/RUBRIC.md`).
 
 ## Test it yourself
 
@@ -58,3 +69,9 @@ Time: about 5 minutes.
 ## For agents
 
 See `AGENTS.md`. Run `npm test`. For the Aside browser run `npm run qa:aside` and, for the `@agent` scenarios, follow `qa/README.md` and report with `qa/REPORT-TEMPLATE.md`.
+
+## Project
+
+[Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md) · [Web Store listing text](store/listing.md) · [License: MIT](LICENSE)
+
+Release: bump `version` in `manifest.json` and `package.json`, add a `CHANGELOG.md` entry, run `npm test && npm run package`, tag `vX.Y.Z`, attach the zip from `dist/`.

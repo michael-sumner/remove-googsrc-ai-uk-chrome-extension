@@ -6,7 +6,7 @@ Feature: Real Google results
   @agent @rubric:R1,R2
   Scenario: A result opened in a new tab shows a clean address bar
     Given I run `qa/aside/run.mjs --live`
-    When I search Google for "incyan" and open the first result in a new tab
+    When I search Google for "weather" and open the first result in a new tab
     Then the agent judges that the new tab address bar has no googsrc=ai-uk and the page rendered fully
 
   @agent @rubric:R2,R3

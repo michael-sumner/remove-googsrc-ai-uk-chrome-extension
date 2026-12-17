@@ -3,3 +3,4 @@ qa/reports/*
 !qa/reports/.gitkeep
 .DS_Store
 *.zip
+dist/

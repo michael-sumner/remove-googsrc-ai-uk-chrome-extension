@@ -2,11 +2,25 @@
   "manifest_version": 3,
   "name": "Remove googsrc=ai-uk",
   "version": "0.1.0",
-  "description": "Removes the googsrc=ai-uk tracking parameter from the address bar after a link opens. The page itself still loads with the parameter.",
+  "description": "Removes ?googsrc=ai-uk from the address bar after a link opens. The page still loads with it. No permissions.",
+  "homepage_url": "https://github.com/michael-sumner/remove-googsrc-ai-uk-chrome-extension",
+  "minimum_chrome_version": "102",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["src/strip-googsrc.js", "src/content.js"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/strip-googsrc.js",
+        "src/content.js"
+      ],
       "run_at": "document_idle",
       "all_frames": false
     }
