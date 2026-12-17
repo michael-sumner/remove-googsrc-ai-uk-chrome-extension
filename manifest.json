@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Remove googsrc=ai-uk",
+  "version": "0.1.0",
+  "description": "Removes the googsrc=ai-uk tracking parameter from the address bar after a link opens. The page itself still loads with the parameter.",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/strip-googsrc.js", "src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

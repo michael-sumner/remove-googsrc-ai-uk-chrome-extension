@@ -1,0 +1,19 @@
+{
+  "name": "remove-googsrc-ai-uk-chrome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that removes googsrc=ai-uk from the address bar after a link opens.",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:qa && npm run test:e2e",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:qa": "node --test \"scripts/__tests__/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/behaviours/*.test.mjs\"",
+    "browsers": "playwright install chromium",
+    "fixture": "node tests/fixtures/server.mjs",
+    "qa:aside": "node qa/aside/run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
